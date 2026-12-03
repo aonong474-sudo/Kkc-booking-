@@ -152,9 +152,7 @@ header{background-size:200% 200%;animation:sheen 14s ease infinite}
   }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["style"]});
 })();
 </script>
-/* ธีมปีใหม่: ป้ายสวัสดีปีใหม่ห้อย ไฟประดับ โคมแดง ดาวทองโปรยลง และพลุ
-   แสดงอัตโนมัติ 1 ธ.ค. - 10 ม.ค. | ดูตัวอย่างนอกฤดูกาลได้ด้วย ?ny=1 | ปิดได้ด้วย ?ny=0
-   ลบธีมถาวร: ลบบรรทัด <script src="newyear.js"> ออกจาก index.html */
+
 (function(){
   var q=location.search,d=new Date(),m=d.getMonth();
   var on=/[?&]ny=1/.test(q)||(!/[?&]ny=0/.test(q)&&(m===11||(m===0&&d.getDate()<=10)));
