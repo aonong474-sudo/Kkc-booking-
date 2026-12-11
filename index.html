@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="ระบบจองกระดานติว มทร.อีสาน วิทยาเขตขอนแก่น">
+<title>จองกระดานติว | RMUTI KKC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f6f9;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fc;
+  --text: #183247;
+  --muted: #708295;
+  --line: #dce5ed;
+  --navy: #102a43;
+  --navy-2: #173e5d;
+  --blue: #2878b8;
+  --blue-soft: #eaf4fb;
+  --teal: #159b96;
+  --teal-soft: #e5f5f2;
+  --gold: #dfa23d;
+  --gold-soft: #fff5e5;
+  --green: #168466;
+  --green-soft: #e5f5ee;
+  --red: #c94b53;
+  --red-soft: #fcecee;
+  --disabled: #edf1f5;
+  --shadow-sm: 0 2px 8px rgba(16,42,67,.045);
+  --shadow: 0 8px 24px rgba(16,42,67,.07);
+  --shadow-lg: 0 18px 44px rgba(16,42,67,.15);
+  --primary: var(--blue);
+  --font: "IBM Plex Sans Thai", "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+  background:
+    radial-gradient(ellipse at 5% 0%, rgba(40,120,184,.075), transparent 34%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+.wrap { width: min(100% - 32px, 1080px); margin: 0 auto; padding: 22px 0 36px; }
+
+/* Header / identity */
+header.np {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 25px 26px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  background: linear-gradient(118deg, #102a43 0%, #174666 62%, #216f8c 100%);
+  box-shadow: 0 14px 34px rgba(16,42,67,.17);
+}
+header.np::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 230px;
+  height: 230px;
+  right: -72px;
+  top: -135px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgba(255,255,255,.035), 0 0 0 54px rgba(255,255,255,.025);
+}
+header.np::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  bottom: 0;
+  width: 64px;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: var(--teal);
+}
+header.np h1 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.35; font-weight: 700; letter-spacing: -.2px; }
+header.np p { margin: 7px 0 0; color: #d6e6f0; font-size: .91rem; }
+header .row { width: auto; flex: 0 0 auto; }
+header .btn.w {
+  min-height: 42px;
+  border: 1px solid rgba(255,255,255,.24);
+  background: rgba(255,255,255,.11);
+  color: #fff;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+header .btn.w:hover { background: rgba(255,255,255,.2); }
+
+/* Buttons */
+.btn {
+  min-height: 43px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2878b8, #3695c9);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(40,120,184,.17);
+  transition: transform .16s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 7px 17px rgba(40,120,184,.22); }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.ghost { background: var(--surface); color: var(--text); border-color: var(--line); box-shadow: none; }
+.btn.ghost:hover { background: var(--blue-soft); border-color: #b7d4e8; }
+.btn.w { background: rgba(255,255,255,.13); color: #fff; }
+.btn.sm { min-height: 34px; padding: 5px 10px; font-size: .84rem; }
+
+/* Information banner / legend */
+#banner:empty { display: none; }
+.banner { margin: 14px 0; padding: 12px 15px; border: 1px solid #f0c9cc; border-radius: 13px; background: var(--red-soft); color: #a33c45; font-size: .91rem; }
+.banner.warn { border-color: #f0d9ad; background: var(--gold-soft); color: #87591b; font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 13px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border: 1px solid transparent; border-radius: 99px; font-size: .8rem; font-weight: 600; }
+.chip.ok { background: var(--green-soft); color: var(--green); }
+.chip.no { background: var(--red-soft); color: var(--red); }
+.chip.mine { background: var(--blue-soft); color: var(--blue); }
+
+/* Rules and section titles */
+.rule {
+  margin: 0 0 8px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  background: var(--surface);
+  color: #526a7e;
+  font-size: .89rem;
+  box-shadow: var(--shadow-sm);
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 13px;
+  color: var(--navy);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+h2::before { content: ""; width: 4px; height: 21px; border-radius: 5px; background: linear-gradient(var(--teal),var(--blue)); }
+
+/* Board cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,260px),1fr)); gap: 15px; }
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--c, var(--blue));
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:active { transform: scale(.99); }
+.card.in { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+.top { display: flex; align-items: center; gap: 12px; }
+.badge {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 14px;
+  background: var(--c, var(--blue));
+  color: #fff;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 10px rgba(16,42,67,.1);
+  transition: transform .2s ease;
+}
+.top b { display: block; color: var(--navy); font-size: 1rem; font-weight: 700; }
+.top small { display: block; margin-top: 2px; color: var(--muted); font-size: .83rem; }
+.st { margin: 13px 0 11px; padding: 8px 11px; border: 1px solid transparent; border-radius: 10px; font-size: .87rem; font-weight: 600; }
+.st.ok { background: var(--green-soft); color: var(--green); }
+.st.no { background: var(--red-soft); color: var(--red); }
+.st.off { background: var(--disabled); color: var(--muted); }
+
+/* Layout utilities and booking list */
+.row { display: flex; gap: 9px; align-items: center; }
+.row .btn { flex: 1; }
+.list .item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  font-size: .91rem;
+  box-shadow: var(--shadow-sm);
+}
+.empty, .msg { color: var(--muted); font-size: .86rem; }
+.empty { padding: 12px 3px; }
+
+/* Modal */
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(8,25,40,.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.ov.on { display: flex; animation: fade .18s ease-out; }
+.sheet {
+  width: 100%;
+  max-width: 570px;
+  max-height: min(91%, 820px);
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 22px 22px 16px 16px;
+  background: var(--surface);
+  box-shadow: 0 -10px 42px rgba(8,25,40,.2);
+  animation: up .28s cubic-bezier(.2,.85,.25,1);
+}
+.sheet h3 { margin: 0 0 5px; color: var(--navy); font-size: 1.12rem; }
+.sheet .msg { margin: 4px 0 12px; }
+@media (min-width: 600px) { .ov { align-items: center; } .sheet { border-radius: 22px; } }
+
+/* Date and time selection */
+.days { display: flex; gap: 7px; overflow-x: auto; padding: 9px 1px 12px; scrollbar-width: thin; }
+.day {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition: .16s ease;
+}
+.day.on { border-color: var(--navy); background: var(--navy); color: #fff; box-shadow: 0 4px 10px rgba(16,42,67,.16); }
+.slots { display: grid; grid-template-columns: repeat(auto-fill,minmax(125px,1fr)); gap: 9px; }
+.slot { padding: 9px 8px; border: 1px solid transparent; border-radius: 11px; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; text-align: center; transition: .16s ease; }
+.slot small { display: block; overflow: hidden; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.slot.f { border-color: #c5e8d8; background: var(--green-soft); color: var(--green); }
+.slot.t { border-color: #f2d0d2; background: var(--red-soft); color: var(--red); cursor: default; }
+.slot.m { border-color: #b8d8ed; background: var(--blue-soft); color: var(--blue); }
+.slot.p { border-color: var(--line); background: var(--disabled); color: var(--muted); cursor: default; }
+
+/* Form controls */
+input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  outline: none;
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+input:focus { border-color: var(--blue); outline: 3px solid rgba(40,120,184,.13); background: var(--surface); }
+label { color: var(--text); font-size: .9rem; font-weight: 600; }
+
+/* QR and admin components */
+.qr { display: grid; place-items: center; margin: 12px 0; padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+.stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.stat { padding: 13px 9px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--muted); text-align: center; font-size: .8rem; box-shadow: var(--shadow-sm); }
+.stat b { display: block; color: var(--navy); font-size: 1.65rem; line-height: 1.35; }
+.qrgrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(230px,1fr)); gap: 14px; }
+.qc { padding: 15px; border: 1px solid #d8e0e7; border-radius: 14px; background: #fff; color: #102030; text-align: center; break-inside: avoid; }
+.qc b { display: block; margin-bottom: 6px; font-size: 1.15rem; }
+.qc>div { display: grid; place-items: center; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--teal); }
+
+/* Motion */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(22,132,102,0); } 50% { box-shadow: 0 0 0 5px rgba(22,132,102,.12); } }
+@keyframes ring { 0%,100% { box-shadow: 0 0 0 0 rgba(223,162,61,.18); } 50% { box-shadow: 0 0 0 6px rgba(223,162,61,0); } }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%,14px) scale(.97); } to { opacity: 1; transform: translate(-50%,0) scale(1); } }
+@keyframes cf { to { transform: translate(var(--dx),105vh) rotate(calc(var(--r) + 540deg)); } }
+@keyframes shake { 0%,100% { transform:none; } 20% { transform:rotate(-8deg); } 40% { transform:rotate(7deg); } 60% { transform:rotate(-4deg); } 80% { transform:rotate(3deg); } }
+header.np { background-size: 200% 200%; animation: sheen 18s ease infinite; }
+@keyframes sheen { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.st.ok { animation: glow 3s ease-in-out infinite; }
+.banner.warn { animation: ring 2.2s ease-in-out infinite; }
+#toast { animation: toastIn .28s ease-out; }
+#ovClash.on .sheet>p:first-child { animation: shake .65s .12s; }
+.bar i { transition: width .6s ease; }
+@media (hover:hover) {
+  .card:hover { transform: translateY(-3px); border-color: #bfd7e7; box-shadow: var(--shadow); }
+  .card:hover .badge { transform: translateY(-1px); }
+  .slot.f:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(22,132,102,.15); }
+}
+:focus-visible { outline: 3px solid rgba(21,155,150,.4); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Responsive */
+@media (max-width: 620px) {
+  .wrap { width: min(100% - 24px,1080px); padding-top: 13px; }
+  header.np { padding: 19px 17px; border-radius: 18px; }
+  header.np::after { left: 17px; }
+  header .row { width: 100%; }
+  header .row .btn { min-width: 0; padding-inline: 10px; font-size: .88rem; }
+  .grid { grid-template-columns: 1fr; gap: 11px; }
+  .card { padding: 15px; }
+  .sheet { padding: 19px 16px calc(19px + env(safe-area-inset-bottom,0)); }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .list .item { align-items: flex-start; }
+}
+@media print {
+  .np, #aDyn { display: none !important; }
+  body { background: #fff; }
+  .wrap { width: 100%; padding: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="np">
+    <div>
+      <h1>📋 จองกระดานติว RMUTI KKC</h1>
+      <p>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน · วิทยาเขตขอนแก่น</p>
+      <p>ระบบตรวจสอบสถานะและจองกระดานติว</p>
+    </div>
+    <div class="row">
+      <button class="btn w" id="qrMain" type="button">▦ QR เข้าเว็บ</button>
+      <button class="btn w" id="meBtn" type="button">ลงทะเบียน</button>
+    </div>
+  </header>
+
+  <div id="banner" class="np" aria-live="polite"></div>
+
+  <main id="userView">
+    <div class="legend" aria-label="คำอธิบายสถานะ">
+      <span class="chip ok">● ว่าง</span>
+      <span class="chip no">● ไม่ว่าง</span>
+      <span class="chip mine">● ของฉัน</span>
+    </div>
+
+    <div class="rule">
+      <strong>วิธีใช้งานและเงื่อนไขการจอง</strong><br>
+      จองแล้วต้อง <b>สแกน QR ที่กระดาน</b> เพื่อเช็คอิน โดยเปิดให้เช็คอินก่อนเริ่ม 10 นาที
+      หากไม่เช็คอินภายใน <b>15 นาที</b> หลังเริ่มเวลา ระบบจะยกเลิกการจองและปล่อยคิวให้ผู้อื่นโดยอัตโนมัติ
+      จองได้สูงสุดคนละ 3 ชั่วโมงต่อวัน
+    </div>
+
+    <h2>กระดานติวทั้งหมด</h2>
+    <div class="grid" id="boards" aria-live="polite"></div>
+
+    <h2>การจองของฉัน</h2>
+    <div class="list" id="mine" aria-live="polite"></div>
+  </main>
+
+  <div id="adminView" style="display:none"></div>
+
+  <p class="msg np" style="text-align:center;margin-top:28px">
+    <a href="#admin">สำหรับผู้ดูแลระบบ</a> · <a href="#">กลับหน้าจอง</a>
+  </p>
+</div>
+
+<div class="ov" id="ovBoard"><div class="sheet" id="shBoard"></div></div>
+
+<div class="ov" id="ovReg">
+  <div class="sheet">
+    <h3>ลงทะเบียนผู้ใช้งาน</h3>
+    <p class="msg">กรอกข้อมูลให้ครบถ้วนก่อนเริ่มจอง ใช้ลงทะเบียนเพียงครั้งเดียว</p>
+    <label>ชื่อ-นามสกุล
+      <input id="rName" placeholder="เช่น ภูมิพัฒน์ ใจดี" autocomplete="name">
+    </label>
+    <label>รหัสนักศึกษา
+      <input id="rSid" inputmode="numeric" placeholder="กรอกรหัสนักศึกษา" autocomplete="off">
+    </label>
+    <label>สาขาที่เรียน
+      <input id="rMajor" maxlength="60" placeholder="เช่น วิศวกรรมโลหการ" autocomplete="organization">
+    </label>
+    <p class="msg">ข้อมูลใช้สำหรับการจองและสถิติการใช้งานของระบบเท่านั้น</p>
+    <div class="row">
+      <button class="btn ghost" data-close type="button">ปิด</button>
+      <button class="btn" id="rSave" type="button">บันทึกข้อมูล</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovQr">
+  <div class="sheet" style="text-align:center">
+    <h3 id="qrT"></h3>
+    <p class="msg">สแกนเพื่อเปิดหน้าจอง การเช็คอินต้องสแกน QR ที่ติดอยู่บนกระดานเท่านั้น</p>
+    <div class="qr"><div id="qrBox"></div></div>
+    <button class="btn ghost" data-close type="button">ปิด</button>
+  </div>
+</div>
+
+<div class="ov" id="ovClash">
+  <div class="sheet" style="text-align:center">
+    <p style="font-size:2.8rem;margin:0">⚡</p>
+    <h3>มีผู้ทำรายการจองในช่วงเวลาเดียวกัน</h3>
+    <p class="msg" id="clM"></p>
+    <button class="btn" data-close type="button" style="width:100%;margin-top:10px">ตกลง และเลือกเวลาใหม่</button>
+  </div>
+</div>
+
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+<script>
+/* Visual effects only: do not change booking logic */
+(function(){
+  document.querySelectorAll("#boards .card").forEach(function(c,i){
+    c.style.animationDelay=(i*70)+"ms";
+    c.classList.add("in");
+  });
+
+  function confetti(){
+    if(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var box=document.createElement("div");
+    var cols=["#2878b8","#159b96","#dfa23d","#168466","#3695c9","#6b8da8"];
+    box.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden";
+    for(var i=0;i<40;i++){
+      var p=document.createElement("i");
+      p.style.cssText="position:absolute;left:"+(Math.random()*100)+"%;top:-14px;width:7px;height:11px;border-radius:2px;background:"+cols[i%cols.length]+";--r:"+Math.round(Math.random()*360)+"deg;--dx:"+Math.round((Math.random()-.5)*160)+"px;animation:cf "+(1.1+Math.random()*.8).toFixed(2)+"s "+(Math.random()*.2).toFixed(2)+"s ease-in forwards";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function(){box.remove()},2400);
+  }
+
+  var last="";
+  var observer=new MutationObserver(function(){
+    var t=document.getElementById("toast");
+    if(!t || t.style.display==="none") return;
+    var s=t.textContent||"";
+    if(s!==last && /(จองสำเร็จ|เช็คอินสำเร็จ)/.test(s)){
+      last=s;
+      confetti();
+      setTimeout(function(){last=""},3000);
+    }
+  });
+  observer.observe(document.body,{
+    childList:true,subtree:true,characterData:true,
+    attributes:true,attributeFilter:["style"]
+  });
+})();
+</script>
+<script src="newyear.js"></script>
+</body>
+</html>
