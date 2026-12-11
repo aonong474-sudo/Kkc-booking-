@@ -84,6 +84,472 @@ header{background-size:200% 200%;animation:sheen 14s ease infinite}
 .bar i{transition:width .6s}
 @media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(79,70,229,.15)}.card:hover .badge{transform:rotate(-8deg) scale(1.08)}.slot.f:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(22,163,74,.28)}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  
+/* =========================================
+   NEO ACADEMIC
+   RMUTI KKC - Board Booking System
+   UI ONLY — Keep existing app logic
+========================================= */
+
+:root {
+  --navy: #102A43;
+  --royal: #2878B8;
+  --academic: #3695C9;
+  --teal: #16A6A1;
+  --gold: #E5A33D;
+
+  --bg: #F2F6FA;
+  --card: #FFFFFF;
+  --tx: #183247;
+  --mut: #718397;
+  --bd: #DCE6EF;
+
+  --ok: #16866D;
+  --okbg: #E5F5EF;
+  --no: #D64B52;
+  --nobg: #FCEDEE;
+  --me: #2878B8;
+  --mebg: #E8F3FC;
+  --off: #EDF2F6;
+  --wb: #FFF5E5;
+  --wt: #9A641B;
+  --pri: #2878B8;
+
+  --sh1: 0 2px 8px rgba(16,42,67,.045),
+         0 8px 24px rgba(16,42,67,.035);
+  --sh2: 0 16px 40px rgba(16,42,67,.12);
+
+  --font: "Inter","IBM Plex Sans Thai",
+          "Noto Sans Thai",system-ui,sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(
+      circle at 5% 0%,
+      rgba(40,120,184,.07),
+      transparent 30%
+    ),
+    var(--bg);
+  color: var(--tx);
+}
+
+/* Main container */
+.wrap {
+  max-width: 1120px;
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding: 30px 32px;
+  }
+}
+
+/* Header */
+header {
+  background:
+    linear-gradient(
+      120deg,
+      #102A43 0%,
+      #17466A 58%,
+      #216C91 100%
+    );
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 14px 35px rgba(16,42,67,.17);
+}
+
+header:after {
+  left: 22px;
+  width: 76px;
+  height: 4px;
+  background: var(--teal);
+}
+
+.logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.28);
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+header h1 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+header p {
+  color: #D0E2EF;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 11px 18px;
+  background: linear-gradient(135deg,#2878B8,#3695C9);
+  box-shadow: 0 4px 12px rgba(40,120,184,.18);
+  transition: .2s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg,#21699F,#2878B8);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(40,120,184,.22);
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn.ghost {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--bd);
+  box-shadow: none;
+}
+
+.btn.ghost:hover {
+  background: #F0F7FC;
+  border-color: #9CC7E2;
+}
+
+.btn.w {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.25);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Banner */
+.banner {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #EAF4FB;
+  border: 1px solid #CDE3F2;
+  color: #205F8A;
+}
+
+.banner.warn {
+  background: #FFF5E5;
+  color: #94611B;
+  border-color: #F2D6A7;
+}
+
+/* Section headings */
+h2 {
+  color: var(--navy);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-top: 30px;
+  margin-bottom: 14px;
+}
+
+h2:before {
+  width: 5px;
+  height: 19px;
+  border-radius: 5px;
+  background: linear-gradient(
+    180deg,
+    var(--teal),
+    var(--academic)
+  );
+}
+
+/* Board cards */
+.grid {
+  gap: 18px;
+}
+
+.card {
+  border: 1px solid #DFE8F0;
+  border-radius: 18px;
+  padding: 20px;
+  background: var(--card);
+  box-shadow: var(--sh1);
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease;
+}
+
+.card:before {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--teal),
+    var(--academic),
+    var(--gold)
+  );
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh2);
+  border-color: #B8D5E8;
+}
+
+.top b {
+  color: var(--navy);
+  font-size: 1.03rem;
+}
+
+.top small {
+  color: var(--mut);
+}
+
+.badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #EAF3FA;
+  border: 1px solid #D5E7F3;
+  color: var(--navy);
+  box-shadow: none;
+}
+
+/* Status */
+.st {
+  border-radius: 11px;
+  padding: 10px 13px;
+}
+
+.st.ok {
+  background: #E5F5EF;
+  color: #16866D;
+}
+
+.st.no {
+  background: #FCEDEE;
+  color: #C43F49;
+}
+
+.st.off {
+  background: #EDF2F6;
+  color: #718397;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-weight: 700;
+}
+
+/* Rules */
+.rule {
+  border: 1px solid #DFE8F0;
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #fff;
+  box-shadow: var(--sh1);
+}
+
+/* List */
+.list .item {
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: none;
+  transition: .2s ease;
+}
+
+.list .item:hover {
+  background: #F4F9FC;
+  border-color: #B8D5E8;
+}
+
+/* Booking modal */
+.ov {
+  background: rgba(10,31,49,.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.sheet {
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -12px 45px rgba(16,42,67,.18);
+  padding: 24px;
+}
+
+@media (min-width: 600px) {
+  .sheet {
+    border-radius: 24px;
+  }
+}
+
+.sheet h3 {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Date selector */
+.days {
+  gap: 9px;
+}
+
+.day {
+  border-radius: 12px;
+  border-color: var(--bd);
+  transition: .2s ease;
+}
+
+.day:hover {
+  background: #EAF4FB;
+  border-color: #9CC7E2;
+}
+
+.day.on {
+  background: linear-gradient(135deg,#102A43,#2878B8);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(40,120,184,.2);
+}
+
+/* Time slots */
+.slots {
+  gap: 10px;
+}
+
+.slot {
+  border-radius: 13px;
+  transition: .18s ease;
+}
+
+.slot.f {
+  background: #E5F5EF;
+  border-color: #B8E3D3;
+  color: #16866D;
+}
+
+.slot.f:hover {
+  background: #D4F0E5;
+  transform: translateY(-1px);
+}
+
+.slot.t {
+  background: #FCEDEE;
+  border-color: #F3C9CC;
+  color: #C43F49;
+}
+
+.slot.m {
+  background: #E8F3FC;
+  border-color: #2878B8;
+  color: #205F8A;
+}
+
+/* Input fields */
+input {
+  border-radius: 12px;
+  border: 1px solid #DCE6EF;
+  background: #F8FAFC;
+  transition: .2s ease;
+}
+
+input:focus {
+  background: #fff;
+  border-color: var(--academic);
+  outline: 3px solid rgba(54,149,201,.15);
+}
+
+/* QR */
+.qr {
+  border-radius: 18px;
+  border: 1px solid #DFE8F0;
+  box-shadow: var(--sh1);
+}
+
+/* Admin statistics */
+.stats {
+  gap: 12px;
+}
+
+.stat {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #DFE8F0;
+  padding: 16px;
+  box-shadow: var(--sh1);
+}
+
+.stat b {
+  color: var(--navy);
+  font-size: 1.8rem;
+}
+
+/* QR cards */
+.qc {
+  border-radius: 16px;
+  border: 1px solid #DCE6EF;
+}
+
+/* Links */
+a {
+  color: var(--royal);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--teal);
+}
+
+/* Toast */
+#toast {
+  background: #102A43 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 32px rgba(16,42,67,.24) !important;
+}
+
+/* Accessibility */
+:focus-visible {
+  outline: 3px solid rgba(22,166,161,.45);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .wrap {
+    padding: 13px;
+  }
+
+  header {
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  header h1 {
+    font-size: 1.05rem;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .sheet {
+    padding: 20px 17px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+                }
+      
 </style>
 </head>
 <body>
