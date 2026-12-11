@@ -301,6 +301,23 @@ label { color: var(--text); font-size: .9rem; font-weight: 600; }
 a { color: var(--blue); text-underline-offset: 3px; }
 a:hover { color: var(--teal); }
 
+
+/* Help center */
+.help-panel{margin:24px 0 10px;padding:19px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(135deg,#fff 0%,#f3f8fb 100%);box-shadow:var(--shadow-sm)}
+.help-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.help-kicker{color:var(--teal);font:700 .68rem Inter,sans-serif;letter-spacing:1.4px}
+.help-head h2{margin:3px 0 4px}.help-head h2:before{display:none}
+.help-intro{margin:0;color:var(--muted);font-size:.88rem}
+.help-symbol{display:grid;flex:0 0 39px;width:39px;height:39px;place-items:center;border-radius:13px;background:var(--blue-soft);color:var(--blue);font:700 1.3rem Inter,sans-serif}
+.help-status{display:flex;flex-direction:column;gap:3px;margin:15px 0 12px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);font-size:.88rem}
+.help-status span{color:var(--muted);font-size:.82rem}
+.help-status.is-warning{border-color:#f0d9ad;background:var(--gold-soft)}
+.help-status.is-error{border-color:#f0c9cc;background:var(--red-soft)}
+.help-status.is-ok{border-color:#c5e8d8;background:var(--green-soft)}
+.help-actions{display:flex;gap:9px;flex-wrap:wrap}.help-actions .btn{flex:1 1 170px}
+.help-footnote{margin:10px 0 0;color:var(--muted);font-size:.77rem}
+@media(max-width:620px){.help-panel{padding:16px}.help-actions{display:grid;grid-template-columns:1fr}}
+
 /* Motion */
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
@@ -381,6 +398,23 @@ header.np { background-size: 200% 200%; animation: sheen 18s ease infinite; }
     <h2>กระดานติวทั้งหมด</h2>
     <div class="grid" id="boards" aria-live="polite"></div>
 
+
+    <section class="help-panel" aria-labelledby="helpTitle">
+      <div class="help-head">
+        <div><span class="help-kicker">HELP CENTER</span><h2 id="helpTitle">พบปัญหาในการจอง?</h2>
+        <p class="help-intro">ตรวจสอบสาเหตุเบื้องต้น หรือส่งรายละเอียดให้ผู้ดูแลช่วยตรวจสอบ</p></div>
+        <span class="help-symbol" aria-hidden="true">?</span>
+      </div>
+      <div class="help-status" id="bookingHelpStatus" role="status" aria-live="polite">
+        <strong>ยังไม่มีปัญหาที่ตรวจพบ</strong><span>หากจองไม่สำเร็จ ข้อความแนะนำจะแสดงบริเวณนี้</span>
+      </div>
+      <div class="help-actions">
+        <button class="btn ghost" id="refreshBooking" type="button">↻ โหลดสถานะใหม่</button>
+        <button class="btn" id="contactSupport" type="button">ส่งรายละเอียดปัญหา</button>
+      </div>
+      <p class="help-footnote">ปุ่มส่งรายละเอียดจะเปิดเมนูแชร์ของอุปกรณ์ คุณสามารถเลือก LINE เพื่อส่งข้อความให้ผู้ดูแลได้</p>
+    </section>
+
     <h2>การจองของฉัน</h2>
     <div class="list" id="mine" aria-live="polite"></div>
   </main>
@@ -452,30 +486,4 @@ header.np { background-size: 200% 200%; animation: sheen 18s ease infinite; }
     box.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden";
     for(var i=0;i<40;i++){
       var p=document.createElement("i");
-      p.style.cssText="position:absolute;left:"+(Math.random()*100)+"%;top:-14px;width:7px;height:11px;border-radius:2px;background:"+cols[i%cols.length]+";--r:"+Math.round(Math.random()*360)+"deg;--dx:"+Math.round((Math.random()-.5)*160)+"px;animation:cf "+(1.1+Math.random()*.8).toFixed(2)+"s "+(Math.random()*.2).toFixed(2)+"s ease-in forwards";
-      box.appendChild(p);
-    }
-    document.body.appendChild(box);
-    setTimeout(function(){box.remove()},2400);
-  }
-
-  var last="";
-  var observer=new MutationObserver(function(){
-    var t=document.getElementById("toast");
-    if(!t || t.style.display==="none") return;
-    var s=t.textContent||"";
-    if(s!==last && /(จองสำเร็จ|เช็คอินสำเร็จ)/.test(s)){
-      last=s;
-      confetti();
-      setTimeout(function(){last=""},3000);
-    }
-  });
-  observer.observe(document.body,{
-    childList:true,subtree:true,characterData:true,
-    attributes:true,attributeFilter:["style"]
-  });
-})();
-</script>
-<script src="newyear.js"></script>
-</body>
-</html>
+      p.style.cssText="position:absolute;left:"+(Math.random()*100)+"%;top:-14px;width:7px;height:11px;border-radius:2px;background:"+cols[i%cols.length]+";--r:"+Math.round(Math.random()*360)+"deg;--dx:"+Math.round((Math.random()-.5)*160)+"px;animation:cf "+(
